@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>URL Shortener</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <h1>URL Shortener</h1>
+
+            <p>
+                Turn long URLs into short, easy-to-share links.
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+            <form action="/shorten" method="POST">
+
+                <div class="form-group">
+
+                    <label for="originalUrl">
+                        Long URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="originalUrl"
+                        name="originalUrl"
+                        placeholder="https://example.com/very-long-url"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="alias">
+                        Alias
+                        <span>(optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="alias"
+                        name="alias"
+                        placeholder="my-link"
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    Shorten URL
+                </button>
+
+            </form>
+
+
+            <% if (error) { %>
+
+                <div class="message error">
+                    <%= error %>
+                </div>
+
+            <% } %>
+
+
+            <% if (success) { %>
+
+                <div class="message success">
+                    <%= success %>
+                </div>
+
+            <% } %>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>Shortened URLs</h2>
+
+            <% if (urls.length === 0) { %>
+
+                <div class="empty">
+                    No shortened URLs yet.
+                </div>
+
+            <% } else { %>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Original URL</th>
+                                <th>Alias</th>
+                                <th>Short URL</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% urls.forEach(url => { %>
+
+                                <tr>
+
+                                    <td class="original-url">
+                                        <%= url.originalUrl %>
+                                    </td>
+
+                                    <td>
+                                        <%= url.alias %>
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="/<%= url.alias %>"
+                                            target="_blank"
+                                        >
+                                            /<%= url.alias %>
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
